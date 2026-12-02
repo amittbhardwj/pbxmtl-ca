@@ -105,16 +105,21 @@ for (const [relative] of pages.slice(0, 2)) {
   if (!html.includes('/assets/analytics.js')) failures.push(`${relative}: missing analytics loader`);
 }
 
-/* Owner's call (2026-11-26): each recent project is a short description plus a screenshot, with no
-   links out, and no case-study pages. */
-for (const relative of ['index.html', 'en/index.html']) {
+/* Owner's call (2026-12-02): no named-product showcase. A short "what I build" list instead. */
+for (const [relative, heading, id] of [
+  ['index.html', 'Ce que je construis', 'ce-que-je-construis'],
+  ['en/index.html', 'What I build', 'what-i-build']
+]) {
   const html = fs.readFileSync(path.join(root, relative), 'utf8');
-  const cards = [...html.matchAll(/<article class="work-card">([\s\S]*?)<\/article>/g)].map((m) => m[1]);
-  check2(relative, cards.length === 2, `expected two project cards, found ${cards.length}`);
-  for (const card of cards) {
-    check2(relative, !/<a\s/i.test(card), 'a project card contains a link');
-    check2(relative, /<img src="\/assets\/[^"]+\.(?:jpg|png|webp)"/.test(card), 'a project card has no screenshot');
+  const section = html.match(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?<\\/section>`));
+  check2(relative, Boolean(section), `missing #${id} section`);
+  check2(relative, html.includes(`>${heading}<`) || html.includes(`>${heading}.</`), `missing heading "${heading}"`);
+  const items = section ? [...section[0].matchAll(/<li[\s>][\s\S]*?<\/li>/g)] : [];
+  check2(relative, items.length >= 4 && items.length <= 6, `expected 4–6 "what I build" items, found ${items.length}`);
+  if (section) {
+    check2(relative, !/<img\s/i.test(section[0]), 'the "what I build" section contains an image');
   }
+  check2(relative, !/<article class="work-card">/.test(html), 'old project-showcase cards are still present');
 }
 
 /* Each page pair must cross-link: a language switch that points at its own
@@ -175,6 +180,10 @@ for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   if (/\$\s?799|799(?:\u00a0|&nbsp;|\s)?\$/.test(html)) failures.push(`${relative}: mentions the retired $799 offer`);
   if (/workers\.dev/.test(html)) failures.push(`${relative}: links a workers.dev preview or operator URL`);
+  /* Retired showcase: named products and sites must not reappear on public pages. */
+  if (/Ramath|Spin\s*and\s*Snap|spinnsnap/i.test(html)) {
+    failures.push(`${relative}: names a real product or site from the retired showcase`);
+  }
   /* Spin and Snap is a client's business; no project is presented as the owner's own. */
   if (/my own (?:business|company)|ma propre entreprise/i.test(html)) {
     failures.push(`${relative}: presents a project as the owner's own business`);

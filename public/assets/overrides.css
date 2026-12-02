@@ -172,6 +172,10 @@
 .about-contact a { text-decoration: underline; text-underline-offset: 2px; }
 
 /* 2026-11 repositioning: project screenshots, three offers, two-link cards */
+.build-list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 0; max-width: 820px; }
+.build-list li { display: grid; grid-template-columns: 2.4rem 1fr; gap: 16px; align-items: baseline; margin: 0; padding: 16px 0; border-top: 1px solid var(--line); }
+.build-list li span { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.build-list li p { margin: 0; }
 /* CASL sender identification line, in every footer. */
 .footer-sender { margin: 0; color: var(--ink-soft); font-size: 11px; line-height: 1.5; }
 .footer-sender a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
