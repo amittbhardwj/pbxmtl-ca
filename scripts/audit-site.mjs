@@ -122,6 +122,16 @@ for (const [relative, heading, id] of [
   check2(relative, !/<article class="work-card">/.test(html), 'old project-showcase cards are still present');
 }
 
+/* Owner's call (2026-12-09): a short, business-oriented "agent workflows I run myself" block. It must
+   stay generic: 3-5 items, no tool, vendor, model or host names (see the whole-tree guard below). */
+for (const [relative, id] of [['index.html', 'mes-agents-ia'], ['en/index.html', 'my-agent-workflows']]) {
+  const html = fs.readFileSync(path.join(root, relative), 'utf8');
+  const section = html.match(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?<\\/section>`));
+  check2(relative, Boolean(section), `missing #${id} section`);
+  const items = section ? [...section[0].matchAll(/<li[\s>][\s\S]*?<\/li>/g)] : [];
+  check2(relative, items.length >= 3 && items.length <= 5, `expected 3-5 agent-workflow items, found ${items.length}`);
+}
+
 /* Each page pair must cross-link: a language switch that points at its own
    page is a dead control, and the wrong hreflang misleads crawlers. */
 const pairs = [
@@ -180,6 +190,10 @@ for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   if (/\$\s?799|799(?:\u00a0|&nbsp;|\s)?\$/.test(html)) failures.push(`${relative}: mentions the retired $799 offer`);
   if (/workers\.dev/.test(html)) failures.push(`${relative}: links a workers.dev preview or operator URL`);
+  /* Agent workflows stay generic: no internal tool, vendor, model or host names on public pages. */
+  if (/\b(?:Hermes|Claude|OpenCode|Antigravity|Codex|Gemini|Opus|Mac mini|Telegram)\b/i.test(html)) {
+    failures.push(`${relative}: names an internal agent tool, model or host`);
+  }
   /* Retired showcase: named products and sites must not reappear on public pages. */
   if (/Ramath|Spin\s*and\s*Snap|spinnsnap/i.test(html)) {
     failures.push(`${relative}: names a real product or site from the retired showcase`);
