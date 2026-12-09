@@ -202,9 +202,13 @@ for (const file of htmlFiles) {
   if (/my own (?:business|company)|ma propre entreprise/i.test(html)) {
     failures.push(`${relative}: presents a project as the owner's own business`);
   }
-  const withoutRoleName = html.replace(/Forward Deployed Engineer \(FDE\)/g, '');
-  if (/\bengineer\b|ingénieur/i.test(withoutRoleName)) {
-    failures.push(`${relative}: uses "engineer"/"ingénieur" outside the role name (reserved title in Québec)`);
+  /* Hiring content was removed (2026-12-09): "engineer"/"ingénieur" (reserved in Québec) and the FDE
+     badge must not appear anywhere, not even as a role name. */
+  if (/\bengineer\b|ingénieur/i.test(html)) {
+    failures.push(`${relative}: uses "engineer"/"ingénieur" (reserved title in Québec)`);
+  }
+  if (/\bFDE\b|Forward Deployed|id="(?:hiring|recrutement)"/i.test(html)) {
+    failures.push(`${relative}: carries job-search content (FDE badge or hiring section)`);
   }
 }
 
