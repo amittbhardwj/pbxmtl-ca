@@ -1,4 +1,25 @@
 /en                         /en/                         301
-/tutoring-centres          /tutoring-centres/          301
-/en/tutoring-centres       /en/tutoring-centres/       301
-/assets/videos/*           /404.html                   404
+/assets/videos/*            /404.html                    404
+
+# The fixed-price website offer was retired in December 2026.
+# Its pages now send visitors to the matching homepage.
+/tutoring-centres           /                            301
+/tutoring-centres/          /                            301
+/en/tutoring-centres        /en/                         301
+/en/tutoring-centres/       /en/                         301
+/slot                       /                            301
+/slot/                      /                            301
+/en/slot                    /en/                         301
+/en/slot/                   /en/                         301
+/entente                    /                            301
+/entente/                   /                            301
+/en/agreement               /en/                         301
+/en/agreement/              /en/                         301
+/liste-contenu              /                            301
+/liste-contenu/             /                            301
+/en/content-checklist       /en/                         301
+/en/content-checklist/      /en/                         301
+/exemples                   /                            301
+/exemples/*                 /                            301
+/en/examples                /en/                         301
+/en/examples/*              /en/                         301

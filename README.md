@@ -1,6 +1,6 @@
 # PBXMTL.ca
 
-Production source for the bilingual PBXMTL website serving Montréal tutors and small service businesses.
+Production source for pbxmtl.ca, the bilingual professional site of Amitt Bhardwj, forward deployed AI engineer in Montréal.
 
 ## Architecture
 
@@ -40,10 +40,9 @@ Never commit their values. DNS cutover must preserve every MX, SPF, DKIM and DMA
 
 ## Routes
 
-- `/` — French main page
-- `/en/` — English main page
-- `/tutoring-centres/` — French tutoring landing page
-- `/en/tutoring-centres/` — English tutoring landing page
+- `/` — French homepage
+- `/en/` — English homepage
+- `/realisations/ramath-plus/` and `/en/work/ramath-plus/` — Ramath+ case study
+- `/confidentialite/` and `/en/privacy/` — privacy policy
 
-See `docs/migration-inventory.md` for the pre-migration audit and cutover constraints.
-PBXMTL.ca — bilingual websites for tutors and small service businesses in Montreal
+The retired fixed-price website offer pages (slot, agreement, content checklist, examples, tutoring centres) redirect to the matching homepage through `public/_redirects`.
