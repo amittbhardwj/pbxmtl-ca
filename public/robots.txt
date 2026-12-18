@@ -1,5 +1,2 @@
-User-agent: *
-Allow: /
-
+# Cloudflare adds its managed crawler rules (with "User-agent: * / Allow: /") above this file.
 Sitemap: https://pbxmtl.ca/sitemap.xml
-Host: pbxmtl.ca
